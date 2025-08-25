@@ -37,10 +37,10 @@ Route::get('/admin', function () {
 
 
 // Shared Dashboard
-Route::get('dashboard', function () {
+Route::get('dashboard', function (Request $request) {
     $user = Auth::user();
     if ($user->hasAnyRole([RoleEnum::SUPER_ADMIN->value, RoleEnum::ADMIN->value])) {
-        return app(AdminDashboardController::class)->index();
+        return app(AdminDashboardController::class)->index($request);
     } elseif ($user->hasRole(RoleEnum::STAFF->value)) {
         return app(StaffDashboardController::class)->index();
     }

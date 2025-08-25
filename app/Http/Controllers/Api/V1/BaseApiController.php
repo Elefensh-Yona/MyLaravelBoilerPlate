@@ -269,7 +269,7 @@ abstract class BaseApiController extends Controller
     /**
      * Check if user has permission
      */
-    protected function authorize(string $permission): bool
+    public function checkPermission(string $permission): bool
     {
         return $this->user()?->can($permission) ?? false;
     }

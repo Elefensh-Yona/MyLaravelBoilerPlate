@@ -110,31 +110,23 @@ const communicationNavGroup: SidebarNavGroup = {
 
 const allAdminNavItems: SidebarNavGroup[] = [
   {
-    group: 'Patient Management',
-    icon: UserPlus,
-    items: [
-      { title: 'Dashboard', routeName: 'dashboard', icon: LayoutGrid },
-      { title: 'Patients', routeName: 'admin.patients.index', icon: UserPlus, permission: 'view patients' },
-      { title: 'Caregiver Assignments', routeName: 'admin.assignments.index', icon: CalendarClock, permission: 'view assignments' },
-      { title: 'Visit Services', routeName: 'admin.visit-services.index', icon: Stethoscope, permission: 'view visits' },
-    ],
-  },
-  {
-    group: 'Medical Records',
-    icon: FileText,
-    items: [
-      { title: 'Medical Documents', routeName: 'admin.medical-documents.index', icon: Folder, permission: 'view medical documents' },
-      { title: 'Prescriptions', routeName: 'admin.prescriptions.index', icon: FileText, permission: 'view prescriptions' },
-    ],
-  },
-  {
     group: 'Administrative Tools',
     icon: UserCog,
     items: [
+      { title: 'Dashboard', routeName: 'dashboard', icon: LayoutGrid },
       { title: 'Staff', routeName: 'admin.staff.index', icon: UserCog, permission: 'view staff' },
-        ],
+      { title: 'Messages', routeName: 'messages.index', icon: MessageCircle },
+    ],
   },
-  
+  {
+    group: 'System Management',
+    icon: Settings,
+    superAdminOnly: true,
+    items: [
+      { title: 'User Management', routeName: 'admin.users.index', icon: UserCog, permission: 'view users' },
+      { title: 'Role Management', routeName: 'admin.roles.index', icon: Users, permission: 'view roles' },
+    ]
+  }
 ];
 
 const mainNavItems = computed<SidebarNavGroup[]>(() => {

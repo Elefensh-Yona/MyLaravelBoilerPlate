@@ -17,46 +17,10 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RolesAndPermissionsSeeder::class,
             StaffSeeder::class, // Staff must be seeded before Patients
-            PatientSeeder::class,
-            PartnerSeeder::class,
-            PartnerAgreementSeeder::class,
-            ReferralSeeder::class,
-            ReferralDocumentSeeder::class,
-            PartnerCommissionSeeder::class,
-            PartnerEngagementSeeder::class,
-            StaffAvailabilitySeeder::class,
-            StaffPayoutSeeder::class,
-            CaregiverAssignmentSeeder::class,
-            ServiceSeeder::class,
-            LeaveRequestSeeder::class,
-            InventorySeeder::class,
-            InventoryRequestSeeder::class,
-            InventoryAlertSeeder::class,
-            StaffAvailabilityDemoSeeder::class,
-            StaffPayoutDemoSeeder::class,
-            MarketingModuleMainSeeder::class,
-            MarketingRelatedSeeder::class,
-            CampaignContentSeeder::class,
-            MarketingTaskSeeder::class,
-            LeadSourceSeeder::class,
-            MrXInsuranceScenarioSeeder::class,
-            PagumeCampaignSeeder::class,
-            LandingPageSeeder::class,
-            IncomingInvoicesDemoSeeder::class,
-            SharedInvoiceSeeder::class,
-            EventBroadcastSeeder::class,
-            MedicalRecordsSeeder::class,
-            QuarterlyReportsDemoSeeder::class,
+            
         ]);
 
-        // Create sample data using factories
-        \App\Models\VisitService::factory(6)->create();
-        \App\Models\Message::factory(6)->create();
-
-        // --- THE FIX IS HERE ---
-        // Use updateOrCreate to safely create or update the admin users.
-        // This prevents duplicate email errors on subsequent seeding.
-
+      
         // Create or find the Super Admin user
         $superAdminUser = User::updateOrCreate(
             ['email' => 'superadmin@geraye.com'],

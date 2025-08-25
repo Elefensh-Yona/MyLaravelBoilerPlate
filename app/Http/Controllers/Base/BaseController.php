@@ -42,9 +42,7 @@ class BaseController extends Controller
             $this->dataVariableName => $data,
             'filters' => $request->only([
                 'search', 'sort', 'direction', 'per_page',
-                'sort_by', 'sort_order', 'active_only',
-                'campaign_id', 'platform_id', 'status', 'period_start', 'period_end',
-                'is_active', 'language',
+                'sort_by', 'sort_order', 'active_only'
             ]),
         ]);
     }

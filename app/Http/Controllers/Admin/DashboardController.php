@@ -2,42 +2,106 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Models\Patient;
-use App\Models\Staff;
-use App\Models\VisitService;
+use App\Http\Controllers\Base\BaseController;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
-use Inertia\Response;
+use App\Models\User;
+use App\Models\Staff;
+use App\Models\Message;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
-class DashboardController extends Controller
+class DashboardController extends BaseController
 {
     /**
-     * Display the admin dashboard with key stats and recent activity.
+     * Display the admin dashboard with statistics and overview data
      */
-    public function index(): Response
+    public function index(Request $request)
     {
-        // 1. Fetch Key Performance Indicators (KPIs)
-        $totalPatients = Patient::count();
-        $totalStaff = Staff::count();
-        $pendingVisits = VisitService::where('status', 'Pending')->count();
-        $totalEarnings = VisitService::where('status', 'Completed')->sum('cost');
+        // Get key metrics for dashboard
+        $stats = [
+            'total_users' => User::count(),
+            'active_staff' => Staff::where('status', 'Active')->count(),
+            'total_staff' => Staff::count(),
+            'recent_messages' => Message::count(),
+        ];
 
-        // 2. Fetch Recent Activity
-        // Eager load patient and staff to prevent N+1 query issues on the frontend
-        $recentVisits = VisitService::with(['patient', 'staff'])
-            ->latest() // Order by created_at descending
-            ->take(5)  // Get the 5 most recent
-            ->get();
+        // Get recent activity
+        $recentStaff = Staff::with('user')
+            ->latest()
+            ->limit(5)
+            ->get()
+            ->map(function ($staff) {
+                return [
+                    'id' => $staff->id,
+                    'name' => $staff->full_name,
+                    'position' => $staff->position,
+                    'department' => $staff->department,
+                    'status' => $staff->status,
+                    'created_at' => $staff->created_at,
+                ];
+            });
 
-        // 3. Return the Inertia view with all the data as props
+        $recentUsers = User::with(['staff', 'roles'])
+            ->latest()
+            ->limit(5)
+            ->get()
+            ->map(function ($user) {
+                return [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'roles' => $user->roles->pluck('name'),
+                    'created_at' => $user->created_at,
+                ];
+            });
+
+        // Staff distribution by department
+        $staffByDepartment = Staff::select('department', DB::raw('count(*) as count'))
+            ->whereNotNull('department')
+            ->groupBy('department')
+            ->get()
+            ->mapWithKeys(function ($item) {
+                return [$item->department => $item->count];
+            });
+
+        // Staff distribution by status
+        $staffByStatus = Staff::select('status', DB::raw('count(*) as count'))
+            ->groupBy('status')
+            ->get()
+            ->mapWithKeys(function ($item) {
+                return [$item->status => $item->count];
+            });
+
         return Inertia::render('Admin/Dashboard/Index', [
-            'stats' => [
-                'totalPatients' => $totalPatients,
-                'totalStaff' => $totalStaff,
-                'pendingVisits' => $pendingVisits,
-                'totalEarnings' => number_format($totalEarnings, 2),
+            'stats' => $stats,
+            'recentStaff' => $recentStaff,
+            'recentUsers' => $recentUsers,
+            'charts' => [
+                'staffByDepartment' => $staffByDepartment,
+                'staffByStatus' => $staffByStatus,
             ],
-            'recentVisits' => $recentVisits,
+            'user' => Auth::user(),
+        ]);
+    }
+
+    /**
+     * Get dashboard data for AJAX requests
+     */
+    public function getData(Request $request)
+    {
+        $timeframe = $request->get('timeframe', '7'); // Default to 7 days
+
+        $stats = [
+            'total_users' => User::count(),
+            'active_staff' => Staff::where('status', 'Active')->count(),
+            'total_staff' => Staff::count(),
+            'recent_messages' => Message::where('created_at', '>=', now()->subDays($timeframe))->count(),
+        ];
+
+        return response()->json([
+            'stats' => $stats,
+            'timeframe' => $timeframe,
         ]);
     }
 }

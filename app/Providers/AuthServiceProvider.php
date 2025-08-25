@@ -13,11 +13,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        \App\Models\MarketingBudget::class => \App\Policies\MarketingBudgetPolicy::class,
-        \App\Models\CampaignContent::class => \App\Policies\CampaignContentPolicy::class,
-        \App\Models\MarketingTask::class => \App\Policies\MarketingTaskPolicy::class,
-        \App\Models\ReferralDocument::class => \App\Policies\ReferralDocumentPolicy::class,
-    ];
+        ];
 
     /**
      * Register any authentication / authorization services.

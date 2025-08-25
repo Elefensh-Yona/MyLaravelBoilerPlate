@@ -132,96 +132,9 @@ const allAdminNavItems: SidebarNavGroup[] = [
     icon: UserCog,
     items: [
       { title: 'Staff', routeName: 'admin.staff.index', icon: UserCog, permission: 'view staff' },
-      { title: 'Staff Availability', routeName: 'admin.staff-availabilities.index', icon: CalendarCheck, permission: 'view staff' },
-      { title: 'Staff Payouts', routeName: 'admin.staff-payouts.index', icon: DollarSign },
-      { title: 'Invoices', routeName: 'admin.invoices.index', icon: Receipt },
-      { title: 'Services', routeName: 'admin.services.index', icon: ClipboardList },
-      { title: 'Task Delegations', routeName: 'admin.task-delegations.index', icon: ClipboardList, permission: 'view task delegations' },
-      { title: 'Leave Requests', routeName: 'admin.leave-requests.index', icon: CalendarOff },
-    ],
+        ],
   },
-  {
-    group: 'Inventory Management',
-    icon: Warehouse,
-    items: [
-      { title: 'Inventory Items', routeName: 'admin.inventory-items.index', icon: Package, permission: 'view inventory items' },
-      { title: 'Suppliers', routeName: 'admin.suppliers.index', icon: UserPlus, permission: 'view suppliers' },
-      { title: 'Requests', routeName: 'admin.inventory-requests.index', icon: FileText, permission: 'view inventory requests' },
-      { title: 'Maintenance', routeName: 'admin.inventory-maintenance-records.index', icon: Wrench, permission: 'view maintenance records' },
-      { title: 'Transactions', routeName: 'admin.inventory-transactions.index', icon: ClipboardList, permission: 'view inventory transactions' },
-      { title: 'Alerts', routeName: 'admin.inventory-alerts.index', icon: Bell, permission: 'view inventory alerts' },
-    ],
-  },
-  {
-    group: 'Marketing Management',
-    icon: Megaphone,
-    items: [
-      { title: 'Campaigns', routeName: 'admin.marketing-campaigns.index', icon: Megaphone, permission: 'manage marketing' },
-      { title: 'Leads', routeName: 'admin.marketing-leads.index', icon: Users, permission: 'manage marketing' },
-      { title: 'Landing Pages', routeName: 'admin.landing-pages.index', icon: Globe2, permission: 'manage marketing' },
-      { title: 'Platforms', routeName: 'admin.marketing-platforms.index', icon: Package, permission: 'manage marketing' },
-      { title: 'Lead Sources', routeName: 'admin.lead-sources.index', icon: GitFork, permission: 'manage marketing' },
-      { title: 'Budgets', routeName: 'admin.marketing-budgets.index', icon: DollarSign, permission: 'manage marketing' },
-      { title: 'Content', routeName: 'admin.campaign-contents.index', icon: BookOpen, permission: 'manage marketing' },
-      { title: 'Tasks', routeName: 'admin.marketing-tasks.index', icon: ClipboardList, permission: 'manage marketing' },
-      { title: 'Analytics', routeName: 'admin.marketing-analytics.dashboard-data', icon: BarChart, permission: 'view marketing analytics' },
-    ],
-  },
-  {
-    group: 'Reports',
-    icon: BarChart,
-    items: [
-      { title: 'Service Volume', routeName: 'admin.reports.service-volume', icon: ClipboardList },
-      { title: 'Revenue & AR', routeName: 'admin.reports.revenue-ar', icon: DollarSign },
-      { title: 'Marketing ROI', routeName: 'admin.reports.marketing-roi', icon: BarChart },
-    ],
-  },
-  {
-    group: 'Events Management',
-    icon: CalendarDays,
-    items: [
-      { title: 'Events', routeName: 'admin.events.index', icon: CalendarDays, permission: 'view events' },
-      { title: 'Eligibility Criteria', routeName: 'admin.eligibility-criteria.index', icon: ClipboardList, permission: 'view eligibility criteria' },
-      { title: 'Event Recommendations', routeName: 'admin.event-recommendations.index', icon: Users, permission: 'view event recommendations' },
-      { title: 'Event Staff Assignments', routeName: 'admin.event-staff-assignments.index', icon: UserCog, permission: 'view event staff assignments' },
-      { title: 'Event Broadcasts', routeName: 'admin.event-broadcasts.index', icon: Megaphone, permission: 'view event broadcasts' },
-    ],
-  },
-  {
-    group: 'Insurance',
-    icon: ShieldCheck,
-    items: [
-      { title: 'Insurance Companies', routeName: 'admin.insurance-companies.index', icon: ShieldCheck, permission: 'view insurance companies' },
-      { title: 'Corporate Clients', routeName: 'admin.corporate-clients.index', icon: Users, permission: 'view corporate clients' },
-      { title: 'Insurance Policies', routeName: 'admin.insurance-policies.index', icon: FileText, permission: 'view insurance policies' },
-      { title: 'Employee Insurance Records', routeName: 'admin.employee-insurance-records.index', icon: ClipboardList, permission: 'view employee insurance records' },
-      { title: 'Insurance Claims', routeName: 'admin.insurance-claims.index', icon: Receipt, permission: 'view insurance claims' },
-      { title: 'Ethiopian Calendar Days', routeName: 'admin.ethiopian-calendar-days.index', icon: CalendarDays, permission: 'view ethiopian calendar days' },
-    ],
-  },
-  {
-    group: 'Partnerships',
-    icon: Users,
-    items: [
-      { title: 'Partners', routeName: 'admin.partners.index', icon: Users, permission: 'view partners' },
-      { title: 'Agreements', routeName: 'admin.partner-agreements.index', icon: FileText, permission: 'view partner agreements' },
-      { title: 'Referrals', routeName: 'admin.referrals.index', icon: ArrowBigRight, permission: 'view referrals' },
-      { title: 'Commissions', routeName: 'admin.partner-commissions.index', icon: DollarSign, permission: 'view partner commissions' },
-      { title: 'Engagements', routeName: 'admin.partner-engagements.index', icon: ClipboardList, permission: 'view partner engagements' },
-      { title: 'Referral Documents', routeName: 'admin.referral-documents.index', icon: Folder, permission: 'view referral documents' },
-      { title: 'Shared Invoices', routeName: 'admin.shared-invoices.index', icon: Receipt, permission: 'view shared invoices' },
-    ],
-  },
-  communicationNavGroup,
-    {
-      group: 'System Management',
-      icon: Settings,
-      superAdminOnly: true,
-      items: [
-          { title: 'Role Management', routeName: 'admin.roles.index', icon: Users, permission: 'manage roles' },
-          { title: 'User Management', routeName: 'admin.users.index', icon: UserCog, permission: 'manage users' },
-      ]
-  }
+  
 ];
 
 const mainNavItems = computed<SidebarNavGroup[]>(() => {
@@ -238,15 +151,7 @@ const mainNavItems = computed<SidebarNavGroup[]>(() => {
                 icon: UserCheck,
                 items: [
                     { title: 'Dashboard', routeName: 'dashboard', icon: LayoutGrid },
-                    { title: 'My Visits', routeName: 'staff.my-visits.index', icon: Stethoscope },
-                    { title: 'My Earnings', routeName: 'staff.my-earnings.index', icon: DollarSign },
-                    { title: 'My Availability', routeName: 'staff.my-availability.index', icon: UserCheck },
-                    { title: 'My Tasks', routeName: 'staff.task-delegations.index', icon: ClipboardList },
-                    { title: 'My Leave Requests', routeName: 'staff.leave-requests.index', icon: CalendarOff },
-                    { title: 'My Campaigns', routeName: 'staff.marketing-campaigns.index', icon: Megaphone },
-                    { title: 'My Leads', routeName: 'staff.marketing-leads.index', icon: Users },
-                    { title: 'My Marketing Tasks', routeName: 'staff.marketing-tasks.index', icon: ClipboardList },
-                ]
+                    ]
             },
             communicationNavGroup,
         ];

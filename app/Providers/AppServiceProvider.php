@@ -30,7 +30,7 @@ class AppServiceProvider extends ServiceProvider
         // Define morph map aliases, but do NOT enforce, so existing records that store full class names still work
         Relation::morphMap([
             'staff' => Staff::class,
-            'patient' => Patient::class,
+            
         ]);
     }
 }
